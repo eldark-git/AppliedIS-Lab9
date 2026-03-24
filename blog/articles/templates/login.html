@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Django Public Blog - авторизация</title>
+    <link rel="stylesheet" href="{% static 'css/archive.css' %}">
+</head>
+<body>
+    <div class="header">
+        <div class="header-navbar">
+            <a href="{% url 'archive' %}"><img class="logo" src="{% static 'img/dpb-logo.png' %}" /></a>
+            <p class="service-title">Django Блог</p>
+            <div class="nav-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'register' %}" class="register-link">{{ user.username }}</a>
+                    <a href="{% url 'create_post' %}" class="register-link">Добавить статью</a>
+                    <a href="{% url 'logout' %}" class="register-link">Выйти</a>
+                {% else %}
+                    <a href="{% url 'register' %}" class="register-link">Регистрация</a>
+                    <a href="{% url 'login' %}" class="register-link">Вход</a>
+                    <a href="{% url 'create_post' %}" class="register-link">Добавить статью</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="parallax-banner">
+            <div class="icons-for-parallax">
+                <img class="icon-for-parallax-first" src="{% static 'img/article-icon-for-parallax.png' %}">
+                <img class="icon-for-parallax-second" src="{% static 'img/article-icon-for-parallax.png' %}">
+                <img class="icon-for-parallax-third" src="{% static 'img/article-icon-for-parallax.png' %}">
+            </div>
+        </div>
+    </div>
+    <div class="archive">
+        <a href="{% url 'archive' %}" class="return-link">&larr; Все записи</a>
+        <div class="form-section">
+            <h2>Авторизация</h2>
+            <form method="POST">{% csrf_token %}
+                <input type="text" name="username" placeholder="Имя пользователя" value="{{ form.username }}">
+                <input type="password" name="password" placeholder="Пароль">
+                <input type="submit" value="Войти">
+            </form>
+            {% if form.errors %}
+            <div class="field-errors">{{ form.errors }}</div>
+            {% endif %}
+            <p class="login-hint">Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
+        </div>
+    </div>
+    <script src="{% static 'js/jquery.js' %}"></script>
+    <script src="{% static 'js/helloworld.js' %}"></script>
+    <script src="{% static 'js/fold-post.js' %}"></script>
+    <script src="{% static 'js/highlight-post.js' %}"></script>
+    <script src="{% static 'js/parallax.js' %}"></script>
+</body>
+</html>
